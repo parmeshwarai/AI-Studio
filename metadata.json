@@ -1,0 +1,6 @@
+{
+  "name": "AI Studio Pro",
+  "description": "Multimodal AI assistant powered by Gemini with chat, coding, writing, study, document/image analysis, admin dashboard, and modular Video & Music studio previews.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

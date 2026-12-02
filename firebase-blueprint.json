@@ -1,0 +1,192 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile, preferences, subscription tier, daily usage, and ban status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "email": { "type": "string", "description": "User email address." },
+        "photoUrl": { "type": "string", "description": "Optional profile avatar URL or preset key." },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["Auto", "English", "Hindi", "Bhojpuri"],
+          "description": "Preferred AI response language."
+        },
+        "preferredModel": {
+          "type": "string",
+          "enum": ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-4-argon"],
+          "description": "Preferred Gemini model."
+        },
+        "planId": {
+          "type": "string",
+          "enum": ["free", "basic", "pro", "premium"],
+          "description": "Active subscription tier managed by admin."
+        },
+        "banned": { "type": "boolean", "description": "Whether the user account is banned by an admin." },
+        "dailyRequestsUsed": { "type": "integer", "description": "Number of AI requests used today." },
+        "lastUsageDay": { "type": "string", "description": "YYYY-MM-DD date string for daily reset tracking." },
+        "totalRequests": { "type": "integer", "description": "Lifetime AI request count." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "preferredLanguage",
+        "preferredModel",
+        "planId",
+        "banned",
+        "dailyRequestsUsed",
+        "lastUsageDay",
+        "totalRequests",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Saved conversation thread for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Thread title." },
+        "mode": { "type": "string", "description": "AI feature mode (chat, writing, coding, study, image, pdf, research, math, translate, summarize, creative)." },
+        "language": { "type": "string", "description": "Conversation language setting." },
+        "lastMessagePreview": { "type": "string", "description": "Short preview of the latest message." },
+        "messageCount": { "type": "integer", "description": "Total messages in this thread." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "title", "mode", "language", "lastMessagePreview", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessageRecord": {
+      "title": "ChatMessageRecord",
+      "description": "Single message turn inside a ChatThread.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "chatId": { "type": "string", "description": "Parent ChatThread ID." },
+        "role": { "type": "string", "enum": ["user", "model"], "description": "Sender role." },
+        "content": { "type": "string", "description": "Message text content." },
+        "attachmentType": { "type": "string", "enum": ["none", "image", "pdf"], "description": "Attachment kind." },
+        "attachmentName": { "type": "string", "description": "Optional filename or label of attachment." },
+        "modelUsed": { "type": "string", "description": "Gemini model ID used for model responses." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." }
+      },
+      "required": ["userId", "chatId", "role", "content", "attachmentType", "attachmentName", "modelUsed", "createdAt"]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Global admin-controlled subscription pricing, daily limits, and feature flags.",
+      "type": "object",
+      "properties": {
+        "freePriceLabel": { "type": "string" },
+        "freeDailyLimit": { "type": "integer" },
+        "basicPriceLabel": { "type": "string" },
+        "basicDailyLimit": { "type": "integer" },
+        "proPriceLabel": { "type": "string" },
+        "proDailyLimit": { "type": "integer" },
+        "premiumPriceLabel": { "type": "string" },
+        "premiumDailyLimit": { "type": "integer" },
+        "paymentsEnabled": { "type": "boolean" },
+        "chatEnabled": { "type": "boolean" },
+        "writingEnabled": { "type": "boolean" },
+        "codingEnabled": { "type": "boolean" },
+        "studyEnabled": { "type": "boolean" },
+        "imageAnalysisEnabled": { "type": "boolean" },
+        "pdfReaderEnabled": { "type": "boolean" },
+        "researchEnabled": { "type": "boolean" },
+        "mathEnabled": { "type": "boolean" },
+        "translateEnabled": { "type": "boolean" },
+        "videoComingSoonVisible": { "type": "boolean" },
+        "musicComingSoonVisible": { "type": "boolean" },
+        "videoBannerMessage": { "type": "string" },
+        "musicBannerMessage": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "freePriceLabel", "freeDailyLimit",
+        "basicPriceLabel", "basicDailyLimit",
+        "proPriceLabel", "proDailyLimit",
+        "premiumPriceLabel", "premiumDailyLimit",
+        "paymentsEnabled",
+        "chatEnabled", "writingEnabled", "codingEnabled", "studyEnabled",
+        "imageAnalysisEnabled", "pdfReaderEnabled", "researchEnabled", "mathEnabled", "translateEnabled",
+        "videoComingSoonVisible", "musicComingSoonVisible",
+        "videoBannerMessage", "musicBannerMessage",
+        "updatedAt"
+      ]
+    },
+    "UsageLog": {
+      "title": "UsageLog",
+      "description": "API usage telemetry record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "feature": { "type": "string" },
+        "modelName": { "type": "string" },
+        "language": { "type": "string" },
+        "success": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "feature", "modelName", "language", "success", "createdAt"]
+    },
+    "ErrorLog": {
+      "title": "ErrorLog",
+      "description": "Recorded error event for admin monitoring.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "feature": { "type": "string" },
+        "errorCode": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "feature", "errorCode", "message", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Admin role grant document.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user account profiles and subscription/usage metadata."
+    },
+    "/users/{userId}/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "User chat conversation threads."
+    },
+    "/users/{userId}/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessageRecord" },
+      "description": "Messages inside a user chat thread."
+    },
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Global admin-managed configuration and subscription tiers."
+    },
+    "/usage_logs/{logId}": {
+      "schema": { "$ref": "#/entities/UsageLog" },
+      "description": "AI request usage telemetry logs."
+    },
+    "/error_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ErrorLog" },
+      "description": "AI and application error logs."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role documents."
+    }
+  }
+}
